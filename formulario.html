@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <title>Formulario de Datos Personales | Seminario TI</title>
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+      <a class="navbar-brand font-weight-bold" href="index.html">Seminario TI</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item">
+            <span class="navbar-text text-white-50 mr-3">Licenciatura en Informática</span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="svs.html">Sistema de Valor (SVS)</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="practicas.html">Prácticas ITIL</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="gobernanza.html">Gobernanza TI</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="formulario.html">Registro de Datos</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+              <h4 class="mb-0">Formulario de Datos Personales</h4>
+            </div>
+            <div class="card-body p-4">
+              <p class="text-muted small mb-4">
+                Este formulario es únicamente de captura temporal en pantalla: no almacena ni envía información a ninguna base de datos.
+              </p>
+
+              <div id="avisoTemporal" class="alert alert-info d-none" role="alert">
+                Datos verificados en pantalla (no se guardaron en ningún servidor). Usa <strong>Limpiar formulario</strong> para vaciar los campos.
+              </div>
+
+              <form id="formDatosPersonales" autocomplete="off">
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="nombre">Nombre(s)</label>
+                    <input type="text" class="form-control" id="nombre" placeholder="Ej. Ana Sofía">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="apellidos">Apellidos</label>
+                    <input type="text" class="form-control" id="apellidos" placeholder="Ej. Hernández López">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" class="form-control" id="correo" placeholder="nombre@ejemplo.com">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" class="form-control" id="telefono" placeholder="55 1234 5678">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-md-4">
+                    <label for="edad">Edad</label>
+                    <input type="number" class="form-control" id="edad" min="15" max="99" placeholder="22">
+                  </div>
+                  <div class="form-group col-md-8">
+                    <label for="carrera">Carrera / Área</label>
+                    <select id="carrera" class="form-control">
+                      <option value="" selected>Selecciona una opción...</option>
+                      <option>Licenciatura en Informática</option>
+                      <option>Ingeniería en Computación</option>
+                      <option>Ciencias de Datos</option>
+                      <option>Otra</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="comentarios">Observaciones o notas</label>
+                  <textarea class="form-control" id="comentarios" rows="3" placeholder="Escribe tus notas aquí..."></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                  <button type="reset" class="btn btn-outline-danger mr-2" id="btnLimpiar">
+                    Limpiar formulario
+                  </button>
+                  <button type="submit" class="btn btn-primary">
+                    Probar captura
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const formulario = document.getElementById('formDatosPersonales');
+      const aviso = document.getElementById('avisoTemporal');
+
+      formulario.addEventListener('submit', function (evento) {
+        evento.preventDefault(); // Evita recargar o enviar datos
+        aviso.classList.remove('d-none');
+      });
+
+      formulario.addEventListener('reset', function () {
+        aviso.classList.add('d-none');
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  </body>
+</html>
